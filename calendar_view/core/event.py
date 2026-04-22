@@ -76,101 +76,49 @@ class Event(object):
     def __parse_start_date(day_of_week: Optional[int],
                            day: Union[date, datetime, str],
                            start: Optional[Union[datetime, time, str]]) -> Optional[date]:
-        if day_of_week is not None and day is not None:
-            raise ValueError("'day_of_week' is defined together with a 'day'.")
-        if day_of_week is not None and (start is not None and isinstance(start, datetime)):
-            raise ValueError("'day_of_week' is defined together with a 'start' as a datetime.")
-        return Event.__parse_date(day_of_week, day, start)
+        pass
 
     @staticmethod
     def __parse_end_date(day_of_week: Optional[int],
                          day: Optional[Union[date, datetime, str]],
                          end: Optional[Union[datetime, time, str]]) -> Optional[date]:
-        if day_of_week is not None and day is not None:
-            raise ValueError("'day_of_week' is defined together with a 'day'.")
-        if day_of_week is not None and (end is not None and isinstance(end, datetime)):
-            raise ValueError("'day_of_week' is defined together with a 'end' as a datetime.")
-        return Event.__parse_date(day_of_week, day, end)
+        pass
 
     @staticmethod
     def __parse_date(day_of_week: Optional[int],
                      day: Optional[Union[date, datetime, str]],
                      time_entry: Optional[Union[datetime, time, str]]) -> Optional[date]:
-        if day_of_week:
-            return None
-        if day:
-            if isinstance(day, date):
-                return day
-            if isinstance(day, datetime):
-                return day.date()
-            if isinstance(day, str):
-                return parse_date(day, None)
-        if time_entry and isinstance(time_entry, datetime):
-            return time_entry.date()
-        return None
+        pass
 
     @staticmethod
     def __parse_time(time_entry: Union[datetime, time, str]) -> Optional[time]:
-        if isinstance(time_entry, datetime):
-            return time_entry.time()
-        if isinstance(time_entry, time):
-            return time_entry
-        if isinstance(time_entry, str):
-            return parse_time(time_entry)
+        pass
 
     def __validate(self):
-        if self.__start_date is None and self.__day_of_week is None:
-            raise ValueError("Either date of the start event or the day of the week has to be defined.")
-        if self.__end_date is None and self.__day_of_week is None:
-            raise ValueError("Either date of the end event or the day of the week has to be defined.")
-        if self.__start_date and self.__end_date and self.__end_date < self.__start_date:
-            raise ValueError("Event's start date has to be before end date")
-        if self.__start_time == self.__end_time and self.__end_time < self.__start_time:
-            raise ValueError("Event's start time has to be before end time")
+        pass
 
     def get_start_date(self, config: CalendarConfig) -> date:
-        if self.__start_date:
-            return self.__start_date
-        if config is None:
-            return current_week_day(self.__day_of_week)
-        return self.__get_date_by_day_of_week(config)
+        pass
 
     def get_end_date(self, config: CalendarConfig) -> date:
-        if self.__end_date:
-            return self.__end_date
-        if config is None:
-            return current_week_day(self.__day_of_week)
-        return self.__get_date_by_day_of_week(config)
+        pass
 
     def __get_date_by_day_of_week(self, config: CalendarConfig) -> date:
         """
         Returns the date of the event in the configured interval.
         """
-        if not config:
-            raise ValueError("'config' must be defined")
-
-        start_date, end_date = config.get_date_range()
-        days_duration: int = (end_date - start_date).days
-        if days_duration > 7:
-            raise ValueError(f"Cannot use 'day_of_week' parameter for the period more than a week. "
-                             f"Your range is [{start_date}, {end_date}]")
-
-        result_date = week_day_for_date(start_date, self.__day_of_week)
-        if start_date <= result_date <= end_date:
-            return result_date
-        return result_date + timedelta(weeks=1)
+        pass
 
     def get_duration_seconds(self, config: CalendarConfig) -> float:
-        duration: timedelta = datetime.combine(self.get_end_date(config), self.end_time) - datetime.combine(self.get_start_date(config), self.start_time)
-        return duration.total_seconds()
+        pass
 
     @property
     def start_time(self) -> time:
-        return self.__start_time
+        pass
 
     @property
     def end_time(self) -> time:
-        return self.__end_time
+        pass
 
     def __repr__(self) -> str:
         return f'Event[title: {self.title}, notes: {self.notes}, style: {self.style}, ' \

@@ -15,36 +15,16 @@ class InputData(object):
 
 
 def validate_config(config: CalendarConfig):
-    config.validate()
+    pass
 
 
 def validate_event(event: Event, config: CalendarConfig):
-    start_date, end_date = config.get_date_range()
-    start_time = time(hour=config.get_hours_range()[0])
-    end_hour = config.get_hours_range()[1]
-    if not (start_date <= event.get_start_date(config) <= end_date):
-        logger.warning("Event can't be shown, because it is not in configured date range: {} not in [{}, {}]".format(
-            event.get_start_date(config).strftime('%Y-%m-%d'),
-            start_date.strftime('%Y-%m-%d'),
-            end_date.strftime('%Y-%m-%d')
-        ))
-    if event.start_time < start_time:
-        logger.warning("Event can't be shown, because its start is before time range: {} is before {}".format(
-            event.start_time.strftime('%H:%M'),
-            start_time.strftime('%H:%M')
-        ))
-    if end_hour < 24 and time(hour=end_hour) < event.end_time:
-        logger.warning("Event can't be shown, because its end is after time range: {} is before {}".format(
-            event.end_time.strftime('%H:%M'),
-            time(hour=end_hour).strftime('%H:%M')
-        ))
+    pass
 
 
 def validate_events(events: list, config: CalendarConfig):
-    for e in events:
-        validate_event(e, config)
+    pass
 
 
 def validate_data(data: InputData):
-    validate_config(data.config)
-    validate_events(data.events, data.config)
+    pass
